@@ -1,0 +1,44 @@
+[package]
+name = "mudra"
+version = "0.1.0"
+description = "Mudra: control your computer with hand gestures."
+edition = "2021"
+
+[lib]
+name = "mudra_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png", "macos-private-api"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["net", "sync", "time", "macros", "rt-multi-thread"] }
+tokio-tungstenite = "0.27"
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+mdns-sd = "0.13"
+nokhwa = { version = "0.10", features = ["input-native"] }
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+base64 = "0.22"
+rand = "0.8"
+dirs = "6"
+gethostname = "1"
+local-ip-address = "0.6"
+ort = { version = "=2.0.0-rc.13", features = ["coreml"] }
+enigo = { version = "0.6", features = ["platform_specific"] }
+tauri-plugin-global-shortcut = "2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+# Tracking runs image crops and ONNX Runtime every frame; unoptimized dev builds can't keep up.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3

@@ -1,0 +1,9 @@
+Mudra bundles the following third-party assets. The application code is MIT; see LICENSE.
+
+MediaPipe hand landmark and palm detection models
+  Copyright The MediaPipe Authors
+  Licensed under the Apache License, Version 2.0.
+  ONNX exports from OpenCV Zoo, patched for CoreML.
+  https://github.com/google-ai-edge/mediapipe
+  https://github.com/opencv/opencv_zoo
+  Full text: licenses/Apache-2.0.txt
